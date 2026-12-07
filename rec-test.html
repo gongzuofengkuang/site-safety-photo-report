@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>委員錄音頁－測試</title>
+<script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+<style>
+body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;margin:0;background:#f4f6f8;color:#222;font-size:16px}
+header{background:#1f4e79;color:#fff;padding:12px 16px}header b{font-size:18px}header div{font-size:13px;opacity:.85}
+main{padding:12px;max-width:640px;margin:auto}
+.t{background:#fff;border-radius:10px;padding:12px 14px;margin-bottom:10px;border:1px solid #dde3ea}
+.t h3{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:8px}
+.st{margin-left:auto;font-size:13px;padding:2px 8px;border-radius:10px;background:#eee;color:#666}
+.st.ok{background:#e3f4e8;color:#1e6b34}.st.ng{background:#fde8e8;color:#a32d2d}.st.run{background:#fff4dc;color:#8a5a00}
+.d{font-size:13px;color:#666;margin:0 0 8px}
+button{font-size:15px;padding:8px 14px;border-radius:8px;border:1px solid #1f4e79;background:#fff;color:#1f4e79;margin:2px 6px 2px 0}
+button.p{background:#1f4e79;color:#fff}button.on{background:#c0392b;border-color:#c0392b;color:#fff}
+.out{font-size:13px;margin-top:6px;word-break:break-all;white-space:pre-wrap}
+.bar{height:8px;background:#e6ebf0;border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;width:0;background:#2e8b57}
+input[type=text],textarea{width:100%;box-sizing:border-box;font-size:15px;padding:8px;border:1px solid #c9d2dc;border-radius:8px}
+audio{width:100%;margin-top:6px}
+</style></head><body>
+<header><b>委員錄音頁－測試（GitHub Pages 版）</b><div>畫面放在一般網頁，資料送到 Google 後台</div></header>
+<main>
+
+<div class="t"><h3>0 後台網址<span class="st" id="s-api">未設定</span></h3>
+<p class="d">貼上 Apps Script 的網頁應用程式網址（結尾 /exec），會記在這支手機上。</p>
+<input type="text" id="api" placeholder="https://script.google.com/macros/s/…/exec"></div>
+
+<div class="t"><h3>1 錄音（壓縮後上傳）<span class="st" id="s-mic">未測</span></h3>
+<p class="d">按「開始錄音」講 30 秒到 1 分鐘，再按「停止」。會壓縮成 MP3、上傳，並顯示檔案大小和上傳秒數。</p>
+<button class="p" id="b-rec">開始錄音</button><span id="timer">00:00</span>
+<div class="bar"><i id="lv"></i></div><div class="out" id="o-mic"></div></div>
+
+<div class="t"><h3>2 即時語音辨識<span class="st" id="s-sp">未測</span></h3>
+<p class="d">按「開始」連續講 20～30 秒，看字有沒有即時跳出來、準不準。</p>
+<button class="p" id="b-sp">開始</button><button id="b-sp2">停止</button><div class="out" id="o-sp"></div></div>
+
+<div class="t"><h3>3 Gemini 轉逐字稿<span class="st" id="s-gem">未測</span></h3>
+<p class="d">先做第 1 項，再按這裡。後台沒設定金鑰會顯示「略過」。</p>
+<button class="p" id="b-gem">送剛剛的錄音</button><div class="out" id="o-gem"></div></div>
+
+<div class="t"><h3>4 螢幕常亮<span class="st" id="s-wake">未測</span></h3>
+<p class="d">按下去後放著 1 分鐘，看螢幕會不會自己鎖定。</p>
+<button class="p" id="b-wake">開啟螢幕常亮</button><div class="out" id="o-wake"></div></div>
+
+<div class="t"><h3>送出測試結果</h3>
+<input type="text" id="who" placeholder="測試人／手機，例如：王小明 Android Chrome">
+<textarea id="note" rows="2" placeholder="備註" style="margin-top:6px"></textarea>
+<div><button class="p" id="b-send">送出測試結果</button></div><div class="out" id="o-send"></div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const R={open:'GitHub Pages',mic:'未測',speech:'未測',photo:'',big:'',lib:'',idb:'',wake:'未測',gemini:'未測',email:''};
+const KEY={mic:'mic',sp:'speech',gem:'gemini',wake:'wake'};
+function set(k,ok,msg){const s=$('s-'+k);s.className='st '+(ok===true?'ok':ok===false?'ng':'run');s.textContent=ok===true?'可用':ok===false?'不可用':'進行中';
+  if(msg!==undefined)$('o-'+k).textContent=msg;if(ok!==null&&KEY[k])R[KEY[k]]=(ok?'可用':'不可用')+(msg?'：'+String(msg).slice(0,150):'')}
+
+/* 後台網址 */
+const qs=new URLSearchParams(location.search).get('api');
+$('api').value=qs||localStorage.getItem('auditApi')||'';
+function apiOk(){const u=$('api').value.trim();const ok=/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/.test(u);
+  $('s-api').className='st '+(ok?'ok':'ng');$('s-api').textContent=ok?'已設定':'網址不對';if(ok)localStorage.setItem('auditApi',u);return ok}
+$('api').oninput=apiOk;if($('api').value)apiOk();
+async function api(action,data){if(!apiOk())throw new Error('請先在第 0 項貼上後台網址');
+  const r=await fetch($('api').value.trim(),{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action},data))});
+  const j=await r.json();if(j&&j.error)throw new Error(j.error);return j}
+
+function toB64(bytes){let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));return btoa(bin)}
+
+/* 錄音 → 16kHz 單聲道 → MP3 32kbps（約每分鐘 240 KB；壓縮失敗時退回 WAV） */
+async function encode(blob){const ab=await blob.arrayBuffer();const ac=new (window.AudioContext||window.webkitAudioContext)();const buf=await ac.decodeAudioData(ab);ac.close();
+  const sr=16000;const off=new OfflineAudioContext(1,Math.ceil(buf.duration*sr),sr);const s=off.createBufferSource();s.buffer=buf;s.connect(off.destination);s.start();
+  const f=(await off.startRendering()).getChannelData(0);const pcm=new Int16Array(f.length);for(let i=0;i<f.length;i++){const x=Math.max(-1,Math.min(1,f[i]));pcm[i]=x<0?x*0x8000:x*0x7fff}
+  try{const enc=new lamejs.Mp3Encoder(1,sr,32);const parts=[];for(let i=0;i<pcm.length;i+=1152){const o=enc.encodeBuffer(pcm.subarray(i,i+1152));if(o.length)parts.push(new Uint8Array(o))}
+    const e=enc.flush();if(e.length)parts.push(new Uint8Array(e));const out=new Uint8Array(parts.reduce((a,p)=>a+p.length,0));let k=0;for(const p of parts){out.set(p,k);k+=p.length}
+    return{bytes:out,mime:'audio/mp3',ext:'mp3',sec:buf.duration}}
+  catch(err){const v=new DataView(new ArrayBuffer(44+pcm.length*2));const w=(o,str)=>{for(let i=0;i<str.length;i++)v.setUint8(o+i,str.charCodeAt(i))};
+    w(0,'RIFF');v.setUint32(4,36+pcm.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,pcm.length*2,true);
+    for(let i=0;i<pcm.length;i++)v.setInt16(44+i*2,pcm[i],true);return{bytes:new Uint8Array(v.buffer),mime:'audio/wav',ext:'wav',sec:buf.duration,note:'MP3 壓縮失敗，改用 WAV：'+err.message}}}
+
+let rec=null,last=null,tick=null;
+$('b-rec').onclick=async()=>{
+  if(rec&&rec.state==='recording'){rec.stop();return}
+  let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){set('mic',false,'拿不到麥克風：'+e.name+' '+e.message);return}
+  const ac=new (window.AudioContext||window.webkitAudioContext)();const an=ac.createAnalyser();ac.createMediaStreamSource(st).connect(an);const b=new Uint8Array(an.fftSize);let peak=0;
+  const meter=setInterval(()=>{an.getByteTimeDomainData(b);let m=0;for(const x of b)m=Math.max(m,Math.abs(x-128));peak=Math.max(peak,m);$('lv').style.width=Math.min(100,m*1.5)+'%'},80);
+  const ch=[];rec=new MediaRecorder(st);rec.ondataavailable=e=>ch.push(e.data);const t0=Date.now();
+  tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('timer').textContent=' '+String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
+  rec.onstop=async()=>{clearInterval(meter);clearInterval(tick);$('lv').style.width='0';st.getTracks().forEach(t=>t.stop());ac.close();$('b-rec').className='p';$('b-rec').textContent='開始錄音';
+    const raw=new Blob(ch,{type:rec.mimeType});$('o-mic').innerHTML='';const au=document.createElement('audio');au.controls=true;au.src=URL.createObjectURL(raw);$('o-mic').appendChild(au);
+    if(peak<4){set('mic',false,'幾乎沒有聲音（音量 '+peak+'）');return}
+    set('mic',null);$('o-mic').insertAdjacentText('beforeend','壓縮中…');
+    try{last=await encode(raw);const kb=last.bytes.length/1024;const u0=Date.now();
+      const r=await api('save',{name:'測試錄音_'+Date.now()+'.'+last.ext,mime:last.mime,b64:toB64(last.bytes)});const us=(Date.now()-u0)/1000;
+      $('o-mic').lastChild.remove();
+      set('mic',true,undefined);$('o-mic').insertAdjacentText('beforeend','原始 '+Math.round(raw.size/1024)+' KB（'+rec.mimeType+'）→ '+last.ext.toUpperCase()+' '+Math.round(kb)+' KB，長度 '+last.sec.toFixed(0)+' 秒\n上傳 '+us.toFixed(1)+' 秒（換算每分鐘錄音約需 '+(us/last.sec*60).toFixed(1)+' 秒上傳）'+(last.note?'\n'+last.note:''));
+      R.mic='可用：'+last.ext+' '+Math.round(kb)+'KB/'+last.sec.toFixed(0)+'秒，上傳'+us.toFixed(1)+'秒'}
+    catch(e){set('mic',false,'錄到了，但壓縮或上傳失敗：'+e.message)}};
+  rec.start(1000);$('b-rec').className='on';$('b-rec').textContent='停止';set('mic',null,'錄音中…')};
+
+/* 即時辨識 */
+let sr=null,acc='',restarts=0;
+$('b-sp').onclick=()=>{const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){set('sp',false,'這個瀏覽器沒有內建即時辨識');return}
+  sr=new S();sr.lang='zh-TW';sr.continuous=true;sr.interimResults=true;acc='';restarts=0;
+  sr.onresult=e=>{let fin='',tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t;else tmp+=t}acc+=fin;$('o-sp').textContent=acc+(tmp?'〔'+tmp+'〕':'')};
+  sr.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted')set('sp',false,'錯誤：'+e.error)};
+  sr.onend=()=>{if(sr&&sr._on){restarts++;try{sr.start()}catch(e){}}};
+  sr._on=true;try{sr.start();set('sp',null,'請開始講話…')}catch(e){set('sp',false,e.message)}};
+$('b-sp2').onclick=()=>{if(!sr)return;sr._on=false;sr.stop();set('sp',acc.length>0,acc?acc+'\n（中途自動重新啟動 '+restarts+' 次）':'沒有辨識出文字')};
+
+/* Gemini */
+$('b-gem').onclick=async()=>{if(!last){alert('請先做第 1 項錄音');return}set('gem',null,'送出中，約 10～30 秒…');
+  try{const r=await api('gemini',{b64:toB64(last.bytes),mime:last.mime});
+    if(r.skip){$('s-gem').className='st';$('s-gem').textContent='略過';R.gemini='略過（未設定金鑰）';$('o-gem').textContent='後台沒有設定 GEMINI_API_KEY。';return}
+    set('gem',true,'模型 '+r.model+'，'+(r.ms/1000).toFixed(1)+' 秒'+(r.tokens?'，token '+r.tokens.totalTokenCount:'')+'\n逐字稿：'+r.text)}
+  catch(e){set('gem',false,e.message)}};
+
+/* 螢幕常亮 */
+$('b-wake').onclick=async()=>{if(!('wakeLock' in navigator)){set('wake',false,'不支援');return}
+  try{const l=await navigator.wakeLock.request('screen');set('wake',true,'已開啟，請放著觀察 1 分鐘');l.onrelease=()=>$('o-wake').textContent+='\n（已被系統解除）'}catch(e){set('wake',false,e.name+' '+e.message)}};
+
+/* 送出 */
+$('b-send').onclick=async()=>{const who=$('who').value.trim();if(!who){$('o-send').textContent='請先填測試人／手機';return}
+  try{await api('report',{r:Object.assign({},R,{who:who+'（GitHub Pages）',ua:navigator.userAgent,note:$('note').value})});$('o-send').textContent='已送出，謝謝！'}
+  catch(e){$('o-send').textContent='送出失敗：'+e.message}};
+</script></body></html>
