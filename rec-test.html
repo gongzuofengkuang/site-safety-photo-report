@@ -97,18 +97,19 @@ $('b-rec').onclick=async()=>{
     catch(e){set('mic',false,'錄到了，但壓縮或上傳失敗：'+e.message)}};
   rec.start(1000);$('b-rec').className='on';$('b-rec').textContent='停止';set('mic',null,'錄音中…')};
 
-/* 即時辨識（處理 Android 重複送回前面結果的問題） */
-let sr=null,acc='',cur='',restarts=0;
-function dedupe(list){const out=[];for(let t of list){t=t.trim();if(!t)continue;const p=out[out.length-1];
-  if(p===undefined){out.push(t)}else if(t===p||p.startsWith(t)){}else if(t.startsWith(p)){out[out.length-1]=t}else{out.push(t)}}return out}
+/* 即時辨識：每段定稿文字逐一累積；Android 重複送回的同一段（或前綴相同的段）只留一次 */
+let sr=null,finals=[],restarts=0;
+function addFinal(t){t=t.trim();if(!t)return;const n=finals.length;
+  for(let k=Math.max(0,n-3);k<n;k++){const p=finals[k];if(t===p||p.endsWith(t))return;if(t.startsWith(p)){finals[k]=t;return}}
+  finals.push(t)}
 $('b-sp').onclick=()=>{const S=window.SpeechRecognition||window.webkitSpeechRecognition;if(!S){set('sp',false,'這個瀏覽器沒有內建即時辨識');return}
-  sr=new S();sr.lang='zh-TW';sr.continuous=true;sr.interimResults=true;acc='';cur='';restarts=0;
-  sr.onresult=e=>{const fin=[];let tmp='';for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin.push(t);else tmp=t}
-    cur=dedupe(fin).join('，');$('o-sp').textContent=[acc,cur].filter(Boolean).join('，')+(tmp?'〔'+tmp+'〕':'')};
+  sr=new S();sr.lang='zh-TW';sr.continuous=true;sr.interimResults=true;finals=[];restarts=0;
+  sr.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)addFinal(t);else tmp=t}
+    $('o-sp').textContent=finals.join('，')+(tmp?'〔'+tmp+'〕':'')};
   sr.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted')set('sp',false,'錯誤：'+e.error)};
-  sr.onend=()=>{acc=[acc,cur].filter(Boolean).join('，');cur='';if(sr&&sr._on){restarts++;try{sr.start()}catch(e){}}};
+  sr.onend=()=>{if(sr&&sr._on){restarts++;try{sr.start()}catch(e){}}};
   sr._on=true;try{sr.start();set('sp',null,'請開始講話…')}catch(e){set('sp',false,e.message)}};
-$('b-sp2').onclick=()=>{if(!sr)return;sr._on=false;sr.stop();setTimeout(()=>{const t=[acc,cur].filter(Boolean).join('，');set('sp',t.length>0,t?t+'\n（中途自動重新啟動 '+restarts+' 次）':'沒有辨識出文字')},600)};
+$('b-sp2').onclick=()=>{if(!sr)return;sr._on=false;sr.stop();setTimeout(()=>{const t=finals.join('，');set('sp',t.length>0,t?t+'\n（共 '+finals.length+' 段，中途自動重新啟動 '+restarts+' 次）':'沒有辨識出文字')},600)};
 
 /* Gemini */
 $('b-gem').onclick=async()=>{if(!last){alert('請先做第 1 項錄音');return}set('gem',null,'送出中，約 10～30 秒…');
