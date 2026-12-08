@@ -1858,17 +1858,20 @@ function renderDir(){const el=$('#recDirName');if(!el)return;el.textContent=REC.
 /* 即時字幕（瀏覽器內建語音辨識，不需 AI 金鑰） */
 function liveStart(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){liveMsg('這個瀏覽器沒有內建語音辨識（請用 Chrome 或 Edge），錄音不受影響。');return}
   const r=new SR();r.lang='zh-TW';r.continuous=true;r.interimResults=true;REC.sr=r;REC.srOn=true;
-  r.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)liveAdd(t);else tmp=t}REC.interim=fixText(tmp);renderLive()};
-  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){REC.srOn=false;liveMsg('即時字幕無法啟動（'+e.error+'），錄音不受影響。若是直接開電腦上的檔案，可改用網路版工具。')}};
-  r.onend=()=>{if(REC.srOn)setTimeout(()=>{try{r.start()}catch(e){}},150)};
-  try{r.start();liveMsg('')}catch(e){liveMsg('即時字幕無法啟動：'+e.message)}}
+  r.onstart=()=>liveMsg('● 字幕聆聽中',true);
+  r.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)liveAdd(t);else tmp=t}REC.interim=fixText(tmp);liveMsg('● 字幕聆聽中',true);renderLive()};
+  const why={'not-allowed':'瀏覽器不允許語音辨識。若是直接開電腦或手機上的檔案，請改用 https:// 開頭的網址（GitHub Pages）。','service-not-allowed':'瀏覽器的語音辨識服務被關閉或不支援（Edge 有時會這樣，可改用 Chrome）。','audio-capture':'麥克風同時被錄音占用，這台裝置無法一邊錄音一邊辨識（手機常見）。可取消「即時字幕」只錄音，或改用筆電。','network':'語音辨識需要連上網路（辨識在 Google／Microsoft 的伺服器進行）。','language-not-supported':'這個瀏覽器不支援中文辨識。'};
+  r.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;REC.srErr=e.error;if(e.error!=='network')REC.srOn=false;liveMsg('即時字幕停止（'+e.error+'）：'+(why[e.error]||'')+' 錄音不受影響。')};
+  r.onend=()=>{if(REC.srOn)setTimeout(()=>{try{r.start()}catch(e){}},300);else if(!REC.srErr)liveMsg('')};
+  REC.srErr='';try{r.start();liveMsg('字幕啟動中…（第一次會詢問麥克風權限）')}catch(e){liveMsg('即時字幕無法啟動：'+e.message)}}
 function liveStop(){REC.srOn=false;REC.interim='';if(REC.sr)try{REC.sr.stop()}catch(e){}REC.sr=null}
-function liveMsg(m){const el=$('#liveMsg');if(el)el.textContent=m}
-function liveAdd(t){t=fixText((t||'').trim());const seg=REC.cur;if(!t||!seg)return;const L=seg.lines=seg.lines||[];const n=L.length;
+function liveMsg(m,ok){const el=$('#liveMsg');if(el){el.textContent=m;el.style.color=ok?'#7fd18b':(m?'var(--gold2)':'')}}
+function liveAdd(t){t=fixText((t||'').trim());const seg=REC.cur||(REC.loose=REC.loose||{lines:[]});if(!t)return;const L=seg.lines=seg.lines||[];const n=L.length;
   for(let k=Math.max(0,n-3);k<n;k++){const p=L[k];if(t===p||p.endsWith(t))return;if(t.startsWith(p)){L[k]=t;autosave();return}}
   L.push(t);autosave()}
 function renderLive(){const box=$('#liveBox');if(!box)return;const segs=recState().segs.slice(-8);
-  box.innerHTML=segs.length?segs.map(s=>`<div class="lv${s===REC.cur?' now':''}"><b>${esc(spkLabel(s.who))}</b><span class="lt">${new Date(s.start).toTimeString().slice(0,5)}</span> ${esc((s.lines||[]).join('，'))}${s===REC.cur&&REC.interim?`<i>${esc(REC.interim)}</i>`:''}</div>`).join(''):'<p class="hint">開始錄音並按下發言人後，即時字幕會出現在這裡。</p>';
+  const loose=REC.ctx&&!REC.cur&&((REC.loose&&REC.loose.lines.length)||REC.interim)?`<div class="lv now"><b>（未選發言人）</b><span class="lt">請按發言人，字幕才會歸到那個人</span> ${esc(((REC.loose&&REC.loose.lines)||[]).slice(-6).join('，'))}${REC.interim?`<i>${esc(REC.interim)}</i>`:''}</div>`:'';
+  box.innerHTML=(segs.length||loose)?segs.map(s=>`<div class="lv${s===REC.cur?' now':''}"><b>${esc(spkLabel(s.who))}</b><span class="lt">${new Date(s.start).toTimeString().slice(0,5)}</span> ${esc((s.lines||[]).join('，'))}${s===REC.cur&&REC.interim?`<i>${esc(REC.interim)}</i>`:''}</div>`).join('')+loose:'<p class="hint">開始錄音並按下發言人後，即時字幕會出現在這裡。</p>';
   box.scrollTop=box.scrollHeight}
 
 /* 錯字對照與詞庫 */
