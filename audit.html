@@ -348,7 +348,7 @@ details.lay .pill{display:inline-flex;gap:4px;align-items:center;padding:2px 6px
   <div class="card">
     <div class="recbar"><button class="btn" id="recStart">開始錄音</button><button class="btn warn" id="recEnd" style="display:none">會議結束</button>
       <span class="clk" id="recClock">0:00</span><span class="meter" title="收音音量"><i id="recLv"></i></span><span id="recState" class="hint">尚未開始</span>
-      <label style="margin-left:auto;color:var(--mute);font-size:14px">模式 <select id="recMode" style="font-size:14px"><option value="both">錄音＋即時字幕（電腦建議）</option><option value="audio">只錄音</option><option value="text">只即時字幕（手機不能同時用時）</option></select></label>
+      <label style="margin-left:auto;color:var(--mute);font-size:14px">模式 <select id="recMode" style="font-size:14px"><option value="both">錄音＋即時字幕（電腦）</option><option value="audio">只錄音</option><option value="text">只即時字幕（手機建議）</option></select></label>
       <input type="checkbox" id="recLive" checked hidden></div>
     <div class="row" style="margin:8px 0 0"><input id="spkAdd" placeholder="快速新增發言人，例：方委員、劉委員、楊召集人" style="flex:1;min-width:220px"><button class="btn sec sm" id="spkAddBtn">新增</button></div>
     <div class="spk" id="spkGrid"></div>
@@ -1865,13 +1865,15 @@ function renderDir(){const el=$('#recDirName');if(!el)return;el.textContent=REC.
 /* 即時字幕（瀏覽器內建語音辨識，不需 AI 金鑰） */
 function liveStart(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){liveMsg('這個瀏覽器沒有內建語音辨識（請用 Chrome 或 Edge），錄音不受影響。');return}
   const r=new SR();r.lang='zh-TW';r.continuous=true;r.interimResults=true;REC.sr=r;REC.srOn=true;
-  r.onstart=()=>liveMsg('● 字幕聆聽中',true);
-  r.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)liveAdd(t);else tmp=t}REC.interim=fixText(tmp);liveMsg('● 字幕聆聽中',true);renderLive()};
+  r.onstart=()=>{REC.srStarted=true;liveMsg('● 字幕聆聽中',true)};
+  r.onresult=e=>{let tmp='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)liveAdd(t);else tmp=t}REC.srGot=true;REC.interim=fixText(tmp);liveMsg('● 字幕聆聽中',true);renderLive()};
   const why={'not-allowed':'瀏覽器不允許語音辨識。若是直接開電腦或手機上的檔案，請改用 https:// 開頭的網址（GitHub Pages）。','service-not-allowed':'瀏覽器的語音辨識服務被關閉或不支援（Edge 有時會這樣，可改用 Chrome）。','audio-capture':'麥克風同時被錄音占用，這台裝置無法一邊錄音一邊辨識（手機常見）。請按「會議結束」後，把模式改成「只即時字幕」或「只錄音」再開始；或改用筆電。','network':'語音辨識需要連上網路（辨識在 Google／Microsoft 的伺服器進行）。','language-not-supported':'這個瀏覽器不支援中文辨識。'};
   r.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;REC.srErr=e.error;if(e.error!=='network')REC.srOn=false;liveMsg('即時字幕停止（'+e.error+'）：'+(why[e.error]||'')+' 錄音不受影響。')};
   r.onend=()=>{if(REC.srOn)setTimeout(()=>{try{r.start()}catch(e){}},300);else if(!REC.srErr)liveMsg('')};
-  REC.srErr='';try{r.start();liveMsg('字幕啟動中…（第一次會詢問麥克風權限）')}catch(e){liveMsg('即時字幕無法啟動：'+e.message)}}
-function liveStop(){REC.srOn=false;REC.interim='';if(REC.sr)try{REC.sr.stop()}catch(e){}REC.sr=null}
+  REC.srErr='';REC.srGot=false;REC.srStarted=false;clearTimeout(REC.srWd);
+  REC.srWd=setTimeout(()=>{if(!REC.on||!REC.srOn||REC.srGot)return;const m=REC.audio?'已經 25 秒沒有收到任何字幕。若有人在講話卻沒有字，代表這台裝置不能一邊錄音一邊辨識（手機常見）：請按「會議結束」，模式改成「只即時字幕」再開始。':'已經 25 秒沒有收到任何字幕，請確認有人在講話、網路正常，以及瀏覽器有允許使用麥克風。';liveMsg(m);say(m)},25000);
+  try{r.start();liveMsg('字幕啟動中…（第一次會詢問麥克風權限）')}catch(e){liveMsg('即時字幕無法啟動：'+e.message)}}
+function liveStop(){clearTimeout(REC.srWd);REC.srOn=false;REC.interim='';if(REC.sr)try{REC.sr.stop()}catch(e){}REC.sr=null}
 function liveMsg(m,ok){const el=$('#liveMsg');if(el){el.textContent=m;el.style.color=ok?'#7fd18b':(m?'var(--gold2)':'')}}
 function liveAdd(t){t=fixText((t||'').trim());const seg=REC.cur||(REC.loose=REC.loose||{lines:[]});if(!t)return;const L=seg.lines=seg.lines||[];const n=L.length;
   for(let k=Math.max(0,n-3);k<n;k++){const p=L[k];if(t===p||p.endsWith(t))return;if(t.startsWith(p)){L[k]=t;autosave();return}}
@@ -1947,7 +1949,8 @@ $('#recStart').onclick=recStart;$('#recEnd').onclick=async()=>{if(await ask('結
 $('#recDir').onclick=pickDir;$('#recZip').onclick=recZip;$('#recTxt').onclick=()=>download(new Blob(['﻿'+liveTxt()],{type:'text/plain'}),recBaseName()+'_即時字幕稿.txt');
 $('#recPrompt').onclick=()=>{const p=aiPrompt();$('#recPromptBox').textContent=p;navigator.clipboard.writeText(p).then(()=>toast('已複製 AI 指令（含本案詞庫）'),()=>{$('#recPromptDet').open=true;toast('無法自動複製，請在下方手動選取')})};
 $('#recGoImp').onclick=()=>document.querySelector('nav.steps button[data-p=p2]').click();
-$('#recMode').value=localStorage.getItem('recMode')||'both';$('#recMode').onchange=e=>{try{localStorage.setItem('recMode',e.target.value)}catch(_){}};
+const MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+$('#recMode').value=(()=>{try{return localStorage.getItem('recMode')}catch(_){return null}})()||(MOBILE?'text':'both');$('#recMode').onchange=e=>{try{localStorage.setItem('recMode',e.target.value)}catch(_){}};
 $('#spkAddBtn').onclick=()=>{const ns=$('#spkAdd').value.split(/[、,，;；\s]+/).map(x=>x.trim()).filter(Boolean);if(!ns.length)return;let n=0;
   for(const x of ns){if(S.members.some(m=>memberShort(m.id)===x||m.name===x))continue;S.members.push({id:uid(),name:x,short:x});n++}
   $('#spkAdd').value='';autosave();renderRec();toast(n?`已新增 ${n} 位發言人`:'名單裡已經有了')};
