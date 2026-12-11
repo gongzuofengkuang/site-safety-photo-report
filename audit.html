@@ -180,6 +180,8 @@ table.f03 .nil{color:#aaa}
 .signlist td{padding:3px 4px}.signlist input[type=text]{width:100%}
 
 .chart .u2{display:grid;grid-template-columns:64px 210px minmax(160px,1fr) 210px 64px;column-gap:10px;row-gap:6px}
+.chart .u2.two{grid-template-columns:48px 175px 175px minmax(90px,1fr) 175px 175px 48px;column-gap:8px}.chart .u2.two .tbl2 .tl{font-size:18px}.chart .u2.two .tbl2{border-left-width:10px;border-right-width:10px;border-bottom-width:10px}.chart .u2.two .tbl2 .screen{padding:2px 4px;font-size:12px;white-space:nowrap}
+.chart .seat.on{border:1.5px solid #c00000!important}.chart .hseat{border:1px dashed #bdb6a6;border-radius:6px;padding:4px;background:#fff}.chart .hseat.on{border:1.5px solid #c00000}
 .chart .u2 .seat{min-height:0;height:100%}
 .chart .tbl2{display:grid;border-left:16px solid #4a3627;border-right:16px solid #4a3627;border-bottom:16px solid #4a3627}
 .chart .tbl2 .screen{grid-column:1;justify-self:center;align-self:start;margin-top:4px;z-index:1}
@@ -245,7 +247,7 @@ details.lay .pill{display:inline-flex;gap:4px;align-items:center;padding:2px 6px
 </div>
 <header class="brand">
   <div class="logo"><img class="logoimg" src="data:image/webp;base64,UklGRp4NAABXRUJQVlA4WAoAAAAwAAAAfwAASQAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBI0gQAAAGgRdu2acdasZ1yxXZStnXLtm1FZdu2bdu2bVfs5BqrHu45e++z72vvMyImAP5TOwfEVG3evV+vTi0bRBdzMDHVppx+r0CxqdcXxZgGt6778pB4wYmGZpwzb3ZWh5SVVzqY88trVhoyqbo9yIpL5Y4gw9oHw7nT/C6yrrk1hCdhN1GS6usDeTEbpau+0ocDtb6gtJWXelpJynUnclBxpp2VZPrmICcVB+tLotgl5GnW0mDmKqUjb18nezLVD9lN25PQsNmkrVfeF9JCxPP12VmCzO6WgUD32kOXnP1IBfHjQEaOIqt7A4CkX73+M3Ze/0oIsXBLHXr2V5HR2+WAbkjrSXufKsUh4uf+lGxvIJu/uwGbfrIx66+kiEBMj3emcQjZXO0ETNtX6jpt9/1CY4jytT7ERiOTRc1BmsWr9Z594MU/EPFqdwciZeRstABpVxq07lYWIqq2RhLYhkymAA+dK3Wbde7n5eZiQpDRZ8umTelWp06dGj4S+lcz71Y941wFzWFFeGFWytd3Lx7eunz60K5NqxbOmDh2aN+ubWR1q8SG+pRwoQUAls5OFkK2S4G6Xp7969OrRzcvnjywY8OK+dPHjx7cu3OrxrUrRQd7FXOyArErOUQ/586m5DYxdka6mYjUp6c3TuvfsE6tABD/hWvvzh/YsGBM82Ag6WmsMpd+PTi+bmL7CCDsueRNYcZOENiHG78en902J75bg8hiQLHijt86RNUiEN5bYhmvLm6a2LVqKaAd23XmsXT854+OIDrmKnMFH28cXT9jeMfaEcWAQZfW805+RqPyzeZANG7WawaUX24eWj1xQItKPsCulyxp+xMUqL0XCxS9+8UnzFy995DgPSunx8fHx4/s20FWNcQF2C5RvvuSq/ko2PChFZhI+xojD+ag6JQEMIllmk088MGA4nNXWIDxLXJO2VboNf9SFhJVHAShG7V4lDtWEZ1mHv2oR8LKc14g0O60HnEXcLRYjX4Ljr/TInnleV8QWnquHhFHAh/9myVsvVOAdFWX/UFw+C5ERG11kLhrRKM+k3Y9USB11RV/EF77DP5T4QKS9Wsyas3FD3JkU301FES2eoD/mgbM20U17p24YNvpJ8iw6kooiHQd9QH//Rmw6lO9eZeB8dO230pF5tVXQ0Fsxa1o/ASQ9K5Rx3jzXmNnrtp1+k4KSlZ9LRTE2g54gsYNySDe4wpyVH05FER7L8tDgZpYIPgKuVl02h/E1zykQ6Hp5kDyPSdytrqAePexz1H4FSDbjgOGlAVA0Lr9CS2KXAykv0pM/2kEkIxak4+i+wJxsywJKW82AJJOwx6jeF1loHlDIvn7rIFo/W1KJFgAlGPTmNN8mAVkA2f/QKLvgL4siyH97/VAuGzSYyS8Hpis/U3PgiH7WBQQ9hp7F0lrawOzUccyDTT06ceqAemKs54h+e/AeNDcmylqgyiD4vUSIB8z5xPSPAgSrdx7xvYLD588eXR+Y3LLYkCxwfLPSDcJeG7ZdFsuUlaHA79LDTxSgNTfArdj428ig4bpwGfHfreKkMlsL+Cz2W9kdC/w2kzOhk4G/F7OxBPgeqciakU1gPctPxmonACTOCOLWHZ5MJl978sNotTXKoOJ9V386HeOXK3VatX533fB/7NWUDgg1gYAAHAjAJ0BKoAASgA+MRSHQqIhDAU3mBABgliAM0AOvrnyZ9N7yZ4Y/Gbq3zMV7vXH+Y/Qe/ofVp8wv6m/7f/G+9r6Ff+R6gH+N/qvWAegB5XP7C/Bb+1/7O+y//3b1t/O/jZ+xlIjf2N5S+f/k/+44zNIFM3/Y/zp/T3/f9wb9Zv952IP289k79gFl4oLTdb+hUL/7foB/PixqKZAx2ZyFQ5oc+PjX5aZ33WXWhWgtViTF9szvg+aAqfFNqVDAtBrXJpTvrMneXbFBtYxlw6jC+zqZ8M4TNdcUpAep/hnbCgrd7A7GMrBAtAm0VtmuC7DyxUzQmYKVMsAsk9yM3N9dzEx4B4AbGO2jCfYsiQMFfMPde/bfCh119VK//rpRd9CxIujyAAA/v/+r71H+9y8KhIaJegFRBswznhJga/Xs6T1FDvBt7DFGZgY7r6q3nXMbOZsyy1TFHO2Qo58Uu8gADeuYg/vI+k2FmalTmHdOew8Vl5Cs8w2tbHzxhQPu1oTik4NakNejk1A1cx9iqSN/9/VaM/6Vx8Adr0G4DEpMETw+6dbWcF2s3YC5+k4CHB738OR0zIE/leuxXx6eIDhtlqEdDNh8d9ll3KfnvEI7RaUJHB3nXl+5/g020yWerwZPwFXCA5O6b9jnJ4PX6jgJetXDk/8d9Kxp6fOh0ePGncgM2vufCazbUitzxVYdcGyUt+TKVZBlVptGcUueqnuQ+EBj5VI4fPQ0oS3F4aipGUAPVtv1ipXfyKB/J38rLTVnpfHap7km/icTc2ff/zeuJFj6ibIx2ANKv2PlxN9BogHPf//2rQ7PNfiZSR//Kc3XYl9us0IFLyk6mseM88qsVdE20CCvtmeJD0LAtHqXhiysysRbcFL9zX56Eyj7eePUKWsVvPRPOT1E5n24QRYkUhKSU44mC3ad9X0oY9CH8/K4uVGZnbr+SZUuOTjpDcvs9Jxw07v1goYZVXa53+jdehEc6Uw/gk7uueGn+J2pr+SPT+W2zDsB/DBTBZ9X6uQxcTelIeMPqD/rEzK/MPhzQb1qv+PXRDLbSXth8Z9+T//3v9/+7iP//ddmT7c+a4xj3jfwc3/0A5nCXzSd0T9wmVF9mQYWe3qz12iXByjIKGq9+YKU5iHRqJqrmx/4MmzOWMOHsA+vlZ/Q3I+j9waAl0ZX/i2Sf/zwhvTdiFeW+xcAQfHIvpJAq8Ybql4vQc4N8gfRop2VAONx3VbcaHe4kcQAwrpt/QPtGf9zqBxlx547GL/oUOelWKRmajhvMboM3MwzDRXKRXuVJ/+D2NiHqbqOwvXJOONBP1l6hqSX7z+z7fqQ4wzbT/sed8ur/ILEloUBf2zmN06ly/RV7VkLF9N+/4oyi/J9//m75ytKa9QPztD2/LPLlE0RCDci58+L5DUCpkrwhXvVipmN6xMOAY6KijzmjqUd+PG79aQ//zwf/+tpP/+DRdCkircITJy+q9GmaOpclmxoKeEg5Y1icdkA257LJg0zrFozi69WjN0ZlrRdKhnG5FN4Ril01uD0eU6bxunPjlYaxq4B81L/9oKtqxWTkMS4euz0YFCOEn4OhJrd81Y4u+cK8N752xD1vlU1FWWn+nhwgfj43sNehRfN5DZCa/1L75dG0/nimbfF3mdss8aIWszPUSrVl4W8ejYQBXQmygz5ySuV4AHt+aJBNvWXLRDkA3QD9qtCH4OBq2EtDU/Z/djUM5Ctw4n65q28TJobkoOEGaFL4L+9kTFrruTXMMUab77hNW3HJhn2IvcfnMbqAfjQVXY6CWx/9oYlk+cCtxkIAMF8HHXvaZdRSsvz2FSf3y4whpilFspNPKgkh99//Pccet1VG1W1jzFbbnbSD5PPS6I25UweGE9sb/c9D1IHIOdJ3z/0JlKIm67569l4qHcSLiazA/Ld3+bbNwcYPIhBELt5ZxQnI/Fe4/bSSMQtTHVFEpvvCw6Am8nEdAXOGNnY0brZMerCXyEghVqa2+tyiU923ubUmI4y2VJpXxMGbEx3T5nzDBWp6YwRcT9ow6qHEfGsuKb72dgkdYYSfszmb7PldRWK1TnbM5J1NsXIZFHt6Fw6hjMqfy8evQs3ygjzQKjt70LCc0QVcQyYcAEmk52K1nsdnd2drS46k0yiQY3w/VU591qrBUFtsST+d8btY08wHyPe7HIR/xx/DyycemZLNf3DM4/9EmAG71zESOJXuXrKYhaXUYuU9xS8sff1wcaWsRMQvAapN83/gckLhjHZ1d+8PtWbQ3UnHDSj57QoE/N4QE0skyFgkj6mDC3t/jXXvtcY5B2YEUVPm//mibphpiXaLB2zvAAAAA=" alt="交通部鐵道局"><div><b>交通部鐵道局中部工程分局</b><small>Central Region Engineering Branch Office, Railway Bureau, MOTC</small></div></div>
-  <div class="app">工程稽核工具<span>v1.1</span></div>
+  <div class="app">工程稽核工具<span>v1.2</span></div>
 </header>
 <div class="crumb">::: 首頁<i>&gt;</i>工事科<i>&gt;</i><span id="crumbLast">工程稽核作業</span></div>
 
@@ -1243,7 +1245,7 @@ async function importPhone(file){try{const grid=await readXlsxGrid(await file.ar
 
 /* 人員池 */
 let selPid=null;
-const ZONES=['head','left','right','op'];
+const ZONES=['head','left','right','left2','right2','op'];
 function placedSeat(id){const s=preState().seats;return ZONES.some(z=>(s[z]||[]).includes(id))}
 function placedCar(id){return preState().cars.some(c=>c.ids.includes(id)||c.driver===id)}
 function chipHTML(p,extra=''){if(!p)return'';return`<div class="chip ${selPid===p.id?'sel':''} ${p.veg?'veg':''}" draggable="true" data-pid="${p.id}" title="${esc((p.title||'')+' '+(p.ext?'分機'+p.ext:''))}"><span${p.color?` style="color:${p.color};font-weight:700"`:''}>${esc(dispOf(p))}</span><small>${esc(p.unitLabel||p.unit||'')}</small>${p.veg?'<em>素</em>':''}${extra}</div>`}
@@ -1276,7 +1278,7 @@ function bindChips(scope){$$(scope+' .chip').forEach(ch=>{ch.ondblclick=e=>{e.st
     ch.onclick=e=>{if(e.target.dataset.ed){editPerson(e.target.dataset.ed);return}if(e.target.dataset.rm)return;selPid=selPid===ch.dataset.pid?null:ch.dataset.pid;renderPre()}})}
 function editPerson(id){const p=personById(id);openModal(`<h2>編輯人員</h2><div class="grid"><label>座位表／車次表顯示名稱<input id="epDisp" value="${esc(dispOf(p))}"></label><label>單位<input id="epUnit" value="${esc(p.unit||'')}"></label><label>座位表括號內文字（例：世曦-監造）<input id="epLab" value="${esc(p.unitLabel||'')}"></label><label>出席名單排序<select id="epRole">${['01召集人','02委員','03段隊','04幕僚科','05受稽單位'].map(r=>`<option ${roleOf(p)===r?'selected':''}>${r}</option>`).join('')}</select></label><label>座位表文字顏色<select id="epColor">${[['','黑（預設）'],['#c0392b','紅'],['#1f5fa8','藍'],['#2e7d32','綠']].map(([v,l])=>`<option value="${v}" ${(p.color||'')===v?'selected':''}>${l}</option>`).join('')}</select></label><label><span><input type="checkbox" id="epVeg" ${p.veg?'checked':''}> 素食</span></label></div><div class="row" style="margin-top:12px"><button class="btn" id="epOk">儲存</button>${p.member?'':'<button class="btn warn" id="epDel">從名單刪除</button>'}<button class="btn sec" onclick="closeModal()">取消</button></div>`);
   $('#epOk').onclick=()=>{p.disp=$('#epDisp').value.trim();p.unit=$('#epUnit').value.trim();p.unitLabel=$('#epLab').value.trim();p.role=$('#epRole').value;p.veg=$('#epVeg').checked;p.color=$('#epColor').value;closeModal();autosave();renderPre()};
-  const d=$('#epDel');if(d)d.onclick=()=>{const P=preState();P.people=P.people.filter(x=>x!==p);for(const z of['head','left','right'])P.seats[z]=P.seats[z].map(x=>x===id?null:x);P.cars.forEach(c=>{c.ids=c.ids.map(x=>x===id?null:x);if(c.driver===id)c.driver=null});closeModal();autosave();renderPre()}}
+  const d=$('#epDel');if(d)d.onclick=()=>{const P=preState();P.people=P.people.filter(x=>x!==p);for(const z of ZONES)P.seats[z]=(P.seats[z]||[]).map(x=>x===id?null:x);P.cars.forEach(c=>{c.ids=c.ids.map(x=>x===id?null:x);if(c.driver===id)c.driver=null});closeModal();autosave();renderPre()}}
 function addExternal(){openModal(`<h2>新增外部人員（監造、設計、廠商等）</h2><p class="hint">一行一人，用空白或逗號分隔。「單位 稱呼」例：<code>根基營造 謝安衛工程師博臣</code>；或「單位 職稱 姓名」例：<code>世曦-監造 主任 蔡志昱</code>。</p><textarea id="extTxt" rows="8" style="width:100%"></textarea><div class="row"><label><input type="checkbox" id="extVeg"> 都標為素食</label></div><div class="row"><button class="btn" id="extOk">加入名單</button><button class="btn sec" onclick="closeModal()">取消</button></div>`);
   $('#extOk').onclick=()=>{const P=preState();let n=0;for(const ln of $('#extTxt').value.split('\n')){const t=ln.trim().split(/[\s,，、\t]+/).filter(Boolean);if(t.length<2)continue;
       let p={id:uid(),src:'外部',unit:t[0],unitLabel:t[0],veg:$('#extVeg').checked};if(t.length>=3){p.title=t[1];p.name=t.slice(2).join('')}else{p.disp=t[1];p.name=t[1]}P.people.push(p);n++}
@@ -1288,33 +1290,35 @@ function seatLayout(){const P=preState();if(!P.layout)P.layout={rows:'auto',scre
   if(P.seats.op&&P.seats.op[0]){const id=P.seats.op[0];P.seats.op=[null];const k=(P.seats.right||[]).indexOf(null);if(k>=0)P.seats.right[k]=id;else (P.seats.right=P.seats.right||[]).push(id)}
   return P.layout}
 function lastFilled(a){for(let i=(a||[]).length-1;i>=0;i--)if(a[i])return i+1;return 0}
-function seatRows(print){const P=preState(),Lo=seatLayout();if(Lo.rows!=='auto')return Math.max(2,+Lo.rows||2);const n=Math.max(lastFilled(P.seats.left),lastFilled(P.seats.right),3);return print?n:n+1}
+function seatRows(print){const P=preState(),Lo=seatLayout();if(Lo.rows!=='auto')return Math.max(2,+Lo.rows||2);const n=Math.max(lastFilled(P.seats.left),lastFilled(P.seats.right),Lo.second?Math.max(lastFilled(P.seats.left2),lastFilled(P.seats.right2)):0,3);return print?n:n+1}
 const rowOf=(v,N)=>v==='mid'?Math.max(1,Math.round(N/2)):(+v<0?Math.max(1,N+1+(+v)):Math.min(N,Math.max(1,+v||1)));
 function seatSlots(z,n){const P=preState();const a=P.seats[z]||[];if(n!==undefined){while(a.length<n)a.push(null)}else{const k=+P.seatCfg[z]||0;while(a.length<k)a.push(null);a.length=k}P.seats[z]=a;return a}
-function seatChart(print){const P=preState(),Lo=seatLayout();const N=seatRows(print);const head=seatSlots('head'),L=seatSlots('left',N),R=seatSlots('right',N);
-  const nameHTML=p=>{const lab=p.unitLabel||unitShort(p.unit);const st=p.color?` style="color:${p.color}"`:'';return`<b${st}>${esc(dispOf(p))}</b>${lab&&!/委員|召集人|標示/.test(p.unit||'')&&p.src!=='標示'?`<span${st}>(${esc(lab)})</span>`:''}`};
+function seatChart(print){const P=preState(),Lo=seatLayout();const N=seatRows(print);const head=seatSlots('head'),L=seatSlots('left',N),R=seatSlots('right',N);const two=!!Lo.second;const L2=two?seatSlots('left2',N):[],R2=two?seatSlots('right2',N):[];
+  const C=two?{dl:1,l2:2,l:3,t:4,r:5,r2:6,dr:7}:{dl:1,l:2,t:3,r:4,dr:5};const colW=two?31:36;
+  const fit=(t,max,w)=>Math.min(max,(w-2)/(Math.max(1,[...String(t||'')].length)*0.3528)).toFixed(1);
+  const nameHTML=p=>{const lab=p.unitLabel||unitShort(p.unit);const col=p.color?`color:${p.color};`:'';const nm=dispOf(p);const showLab=lab&&!/委員|召集人|標示/.test(p.unit||'')&&p.src!=='標示';return`<b style="${col}font-size:${fit(nm,14,colW)}pt">${esc(nm)}</b>${showLab?`<span style="${col}font-size:${fit('('+lab+')',11,colW)}pt">(${esc(lab)})</span>`:''}`};
   const box=(z,i,id,row,col)=>{const p=id&&personById(id);return`<div class="seat ${p?'on':''}" data-z="${z}" data-i="${i}" style="grid-row:${row};grid-column:${col}">${p?(print?nameHTML(p):chipHTML(p,`<button class="ed" data-ed="${p.id}" title="修改顯示名稱">✎</button><button class="rm" data-rm="${z}:${i}" title="移出">✕</button>`)):(print?'':'<span class="ph">拖入或點選</span>')}</div>`};
-  let cells='';for(let i=0;i<N;i++){cells+=box('left',i,L[i],i+1,2)+box('right',i,R[i],i+1,4)}
+  let cells='';for(let i=0;i<N;i++){cells+=box('left',i,L[i],i+1,C.l)+box('right',i,R[i],i+1,C.r);if(two)cells+=box('left2',i,L2[i],i+1,C.l2)+box('right2',i,R2[i],i+1,C.r2)}
   const rhv=print?Math.min(17,Math.max(9,190/N)):58;const placed={left:[],right:[]};
   const docs=(Lo.docs||[]).map(d=>({d,from:rowOf(d.from,N)})).sort((a,b)=>a.from-b.from).map(({d,from})=>{const prev=placed[d.side]||[];const end=prev.length?prev[prev.length-1]:0;if(from<=end)from=end+1;if(from>N)return'';const span=Math.max(1,Math.min(+d.span||1,N-from+1));(placed[d.side]=prev).push(from+span-1);
     const len=Math.max(1,d.label.length);const fs=Math.min(print?3.6:13,span*rhv*0.82/len);
-    return`<div class="doc ${d.side}" style="grid-row:${from}/span ${span};grid-column:${d.side==='left'?1:5}"><div class="bar"></div><div class="dlab" style="font-size:${fs.toFixed(2)}${print?'mm':'px'}">${esc(d.label)}</div></div>`}).join('');
-  const D=Lo.door||{};const door=D.side&&D.side!=='none'?`<div class="door ${D.side}" style="grid-row:${rowOf(D.row,N)};grid-column:${D.side==='left'?1:5}"><div class="dl">入口</div>${D.arc!==false?'<div class="arc"></div>':''}</div>`:'';
+    return`<div class="doc ${d.side}" style="grid-row:${from}/span ${span};grid-column:${d.side==='left'?C.dl:C.dr}"><div class="bar"></div><div class="dlab" style="font-size:${fs.toFixed(2)}${print?'mm':'px'}">${esc(d.label)}</div></div>`}).join('');
+  const D=Lo.door||{};const door=D.side&&D.side!=='none'?`<div class="door ${D.side}" style="grid-row:${rowOf(D.row,N)};grid-column:${D.side==='left'?C.dl:C.dr}"><div class="dl">入口</div>${D.arc!==false?'<div class="arc"></div>':''}</div>`:'';
   const srows=(Lo.screens||[]).map(v=>rowOf(v,N));const scr=srows.map(r=>`<div class="screen" style="grid-row:${r}">簡報布幕</div>`).join('');
   let tlr=Math.ceil(N/2),best=-1;for(let r=1;r<=N;r++){const d=srows.length?Math.min(...srows.map(x=>Math.abs(x-r))):N;if(d>best||(d===best&&Math.abs(r-N/2)<Math.abs(tlr-N/2))){best=d;tlr=r}}
   const chairs=head.map((id,i)=>{const p=id&&personById(id);const nm=p?dispOf(p):'';const sp=p&&/委員|召集人/.test(p.unit)?nm.replace(/^(.)(委員|主任工程司|副分局長|分局長|召集人)/,'$1$2\n'):nm;
-      return`<div class="hseat" data-z="head" data-i="${i}"><div class="chair"></div>${p&&roleOf(p)==='01召集人'?'<div class="cap">召集人</div>':''}${print?`<div class="hn"${p&&p.color?` style="color:${p.color}"`:''}>${esc(sp).replace(/\n/g,'<br>')}</div>`:(p?chipHTML(p,`<button class="ed" data-ed="${p.id}" title="修改顯示名稱">✎</button><button class="rm" data-rm="head:${i}">✕</button>`):'<span class="ph">委員</span>')}</div>`}).join('');
-  const rh=print?Math.min(17,Math.max(9,190/N)):0;
+      return`<div class="hseat${p?' on':''}" data-z="head" data-i="${i}"><div class="chair"></div>${p&&roleOf(p)==='01召集人'?'<div class="cap">召集人</div>':''}${print?(p?`<div class="hn" style="${p.color?`color:${p.color};`:''}font-size:${Math.min(15,+fit(sp.split('\n').reduce((a,b)=>a.length>=b.length?a:b,''),15,27))}pt">${esc(sp).replace(/\n/g,'<br>')}</div>`:''):(p?chipHTML(p,`<button class="ed" data-ed="${p.id}" title="修改顯示名稱">✎</button><button class="rm" data-rm="head:${i}">✕</button>`):'<span class="ph">委員</span>')}</div>`}).join('');
+  const rh=print?Math.min(14,Math.max(9,190/N)):0;
   return`<div class="chart ${print?'print':''}"${print?` style="--rh:${rh.toFixed(1)}mm"`:''}><h1>${esc(P.seatTitle||'交通部鐵道局中部工程分局工程稽核座位表')}</h1>
-   <div class="u2" style="grid-template-rows:repeat(${N},var(--rh,58px))">${docs}${door}${cells}
-   <div class="tbl2" style="grid-row:1/${N+1};grid-column:3;grid-template-rows:repeat(${N},1fr)">${scr}<div class="tl" style="grid-row:${tlr}">座位表</div></div></div>
+   <div class="u2${two?' two':''}" style="grid-template-rows:repeat(${N},var(--rh,58px))">${docs}${door}${cells}
+   <div class="tbl2" style="grid-row:1/${N+1};grid-column:${C.t};grid-template-rows:repeat(${N},1fr)">${scr}<div class="tl" style="grid-row:${tlr}">座位表</div></div></div>
    <div class="head">${chairs}</div></div>`}
 function renderSeat(){const P=preState(),Lo=seatLayout();
   const sel=(id,opts,v)=>`<select id="${id}">${opts.map(([a,b])=>`<option value="${a}" ${String(v)===String(a)?'selected':''}>${b}</option>`).join('')}</select>`;
   const rowOpts=n=>[['mid','中間'],...Array.from({length:n},(_,i)=>[i+1,'第'+(i+1)+'排']),['-1','最後一排']];const NR=Math.max(seatRows(true),12);
   $('#seatCfg').innerHTML=`<details class="lay" ${P.layOpen?'open':''}><summary>版面設定（桌長、布幕、文件區、入口）</summary>
    <div class="row"><label>標題<input id="scTitle" value="${esc(P.seatTitle||'交通部鐵道局中部工程分局工程稽核座位表')}" style="width:340px"></label><label>主桌（委員）<input type="number" min="1" max="12" data-sc="head" value="${P.seatCfg.head}" style="width:64px"></label>
-   <label>桌長（每側排數）${sel('scRows',[['auto','依人數自動'],...Array.from({length:19},(_,i)=>[i+2,(i+2)+' 排'])],Lo.rows)}</label></div>
+   <label><input type="checkbox" id="scTwo" ${Lo.second?'checked':''}> 左右兩側各加第 2 行座位</label><label>桌長（每側排數）${sel('scRows',[['auto','依人數自動'],...Array.from({length:19},(_,i)=>[i+2,(i+2)+' 排'])],Lo.rows)}</label></div>
    <div class="row"><b>簡報布幕</b>${(Lo.screens||[]).map((v,k)=>`<span class="pill">${sel('scr'+k,rowOpts(NR),v)}<button class="btn warn sm" data-rmscr="${k}">✕</button></span>`).join('')}<button class="btn sec sm" id="addScr">＋布幕</button></div>
    <div class="row"><b>入口</b>${sel('drSide',[['right','右側'],['left','左側'],['none','不顯示']],(Lo.door||{}).side||'right')}${sel('drRow',rowOpts(NR),(Lo.door||{}).row||'mid')}<label><input type="checkbox" id="drArc" ${(Lo.door||{}).arc!==false?'checked':''}> 門的弧線</label></div>
    <div><b>文件區</b>${(Lo.docs||[]).map((d,k)=>`<div class="row" style="margin:4px 0">${sel('dcS'+k,[['left','左側'],['right','右側']],d.side)}<input id="dcL${k}" value="${esc(d.label)}" style="width:150px">從${sel('dcF'+k,rowOpts(NR),d.from)}長<input type="number" id="dcN${k}" min="1" max="20" value="${d.span}" style="width:56px">排<button class="btn warn sm" data-rmdoc="${k}">✕</button></div>`).join('')}<button class="btn sec sm" id="addDoc">＋文件區</button></div>
@@ -1323,6 +1327,7 @@ function renderSeat(){const P=preState(),Lo=seatLayout();
   const ch=()=>{autosave();renderPre()};
   $$('#seatCfg [data-sc]').forEach(el=>el.onchange=()=>{P.seatCfg[el.dataset.sc]=+el.value;ch()});$('#scTitle').onchange=e=>{P.seatTitle=e.target.value;autosave()};
   $('#scRows').onchange=e=>{Lo.rows=e.target.value==='auto'?'auto':+e.target.value;ch()};
+  $('#scTwo').onchange=e=>{Lo.second=e.target.checked;if(!Lo.second&&['left2','right2'].some(z=>(P.seats[z]||[]).some(Boolean))){toast('第 2 行已有人，取消勾選會暫時隱藏他們（資料保留）')}ch()};
   (Lo.screens||[]).forEach((v,k)=>{$('#scr'+k).onchange=e=>{Lo.screens[k]=e.target.value;ch()}});$$('[data-rmscr]').forEach(b=>b.onclick=()=>{Lo.screens.splice(+b.dataset.rmscr,1);ch()});$('#addScr').onclick=()=>{(Lo.screens=Lo.screens||[]).push(1);ch()};
   $('#drSide').onchange=e=>{Lo.door=Lo.door||{};Lo.door.side=e.target.value;ch()};$('#drRow').onchange=e=>{Lo.door.row=e.target.value;ch()};$('#drArc').onchange=e=>{Lo.door.arc=e.target.checked;ch()};
   (Lo.docs||[]).forEach((d,k)=>{$('#dcS'+k).onchange=e=>{d.side=e.target.value;ch()};$('#dcL'+k).onchange=e=>{d.label=e.target.value;ch()};$('#dcF'+k).onchange=e=>{d.from=e.target.value;ch()};$('#dcN'+k).onchange=e=>{d.span=+e.target.value;ch()}});
@@ -1381,41 +1386,20 @@ function carPrintHTML(){const P=preState();return`<div class="cars print"><h1>${
    return`<table class="ct"><colgroup><col style="width:18mm"><col style="width:38mm"><col><col style="width:46mm"></colgroup><tr><th rowspan="${ps.length+1}" class="cn">${esc(c.name)}</th><th>單位</th><th>姓名</th><th>備註</th></tr>${ps.map((p,i)=>`<tr><td>${esc(p.unitLabel||unitShort(p.unit))}</td><td>${esc(dispOf(p))}</td>${i===0?`<td rowspan="${ps.length}" class="nt">${note}</td>`:''}</tr>`).join('')}</table>`}).join('')}</div>`}
 const PRINT_CSS=`@page{size:A4 portrait;margin:12mm}body{font-family:"標楷體","DFKai-SB","BiauKai",serif;color:#000;margin:0}
 .pgc{height:271mm;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-.u2{display:grid;grid-template-columns:13mm 44mm 1fr 44mm 13mm;column-gap:3mm;row-gap:1.5mm}.u2 .seat{min-height:0!important;height:100%;font-size:10.5pt}.u2 .seat b{font-weight:normal}
+.u2{display:grid;grid-template-columns:12mm 36mm 1fr 36mm 12mm;column-gap:3mm;row-gap:1.5mm}.u2.two{grid-template-columns:9mm 31mm 31mm 1fr 31mm 31mm 9mm;column-gap:2mm}.u2 .seat{min-height:0!important;height:100%;padding:.5mm 1mm;box-sizing:border-box}.u2 .seat b{font-weight:normal;line-height:1.15;white-space:nowrap}.u2 .seat span{line-height:1.15;white-space:nowrap}.u2.two .tbl2{border-left-width:5mm;border-right-width:5mm;border-bottom-width:5mm}.u2.two .tbl2 .tl{font-size:15pt}.u2.two .tbl2 .screen{padding:.5mm 1mm;font-size:10pt;white-space:nowrap}
 .tbl2{display:grid;border-left:8mm solid #4a3627;border-right:8mm solid #4a3627;border-bottom:8mm solid #4a3627}.tbl2 .screen{grid-column:1;justify-self:center;align-self:start;margin-top:1mm}.tbl2 .tl{grid-column:1;align-self:center;justify-self:center;font-size:24pt;font-weight:bold}
 .u2 .doc{display:flex;gap:1mm;height:100%}.u2 .doc.right{flex-direction:row-reverse}.u2 .doc .bar{width:4mm;background:#4a3627}.u2 .doc .dlab{writing-mode:vertical-rl;color:#1f5fa8;font-size:10pt;letter-spacing:0;line-height:1}
 .u2 .door{position:static!important;align-self:center;display:flex;align-items:center;gap:1mm}.u2 .door.left{flex-direction:row-reverse}
 .u{position:relative}.door{position:absolute;display:flex;align-items:center;gap:1mm}.door.right{right:-11mm}.door.left{left:-11mm;flex-direction:row-reverse}.door.ptop{top:4mm}.door.pmid{top:45%}.door.pbot{bottom:4mm}.chart.print .u{margin:0 10mm}.door .dl{writing-mode:vertical-rl;font-size:11pt;border:1px solid #000;padding:1mm .5mm;letter-spacing:2px}.door .arc{width:7mm;height:12mm;border:1px solid #000;border-radius:0 12mm 12mm 0}.door.left .arc{border-radius:12mm 0 0 12mm}
 .opwrap{align-self:center;text-align:center;font-size:10pt;margin:1mm 0}.opwrap .seat{min-width:36mm}.oplab{font-size:10pt}
 .chart h1{text-align:center;font-size:22pt;margin:0 0 8mm}.u{display:grid;grid-template-columns:44mm 1fr 44mm;gap:4mm}.col{display:flex;flex-direction:column;gap:3mm}
-.seat{border:1px solid #c45a1a;min-height:12mm;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11pt;line-height:1.25;text-align:center}.seat:not(.on){visibility:hidden}.seat span{font-size:10pt}
+.seat{border:.45mm solid #c00000;min-height:12mm;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11pt;line-height:1.25;text-align:center}.seat:not(.on){visibility:hidden}.seat span{font-size:10pt}
 .clab{text-align:center;font-weight:bold}.mid{display:flex;flex-direction:column;align-items:stretch;gap:2mm;border-left:8mm solid #4a3627;border-right:8mm solid #4a3627;border-bottom:8mm solid #4a3627;padding:0 3mm}
 .screen{align-self:center;border:1px solid #000;padding:1mm 10mm;font-weight:bold;font-size:13pt;background:linear-gradient(#fff,#ddd)}.tbl{flex:1;display:flex;align-items:center;justify-content:center}.tl{font-size:24pt;font-weight:bold}.tbl.bottom{flex:1}
-.head{display:flex;justify-content:center;gap:4mm;margin-top:4mm}.hseat{width:27mm;text-align:center;font-size:11pt}.chair{width:9mm;height:6mm;border:1.5px solid #555;border-radius:3mm 3mm 1mm 1mm;margin:0 auto 1mm}.cap{font-size:10pt}
+.head{display:flex;justify-content:center;gap:3mm;margin-top:4mm}.hseat{width:29mm;text-align:center;font-size:11pt}.hn{border:.45mm solid #c00000;min-height:13mm;display:flex;align-items:center;justify-content:center;padding:1mm;line-height:1.2;box-sizing:border-box}.chair{width:9mm;height:6mm;border:1.5px solid #555;border-radius:3mm 3mm 1mm 1mm;margin:0 auto 1mm}.cap{font-size:10pt}
 .cars h1{text-align:center;font-size:16pt;margin:0}.cars h2{text-align:center;font-size:15pt;margin:2mm 0 4mm;font-weight:normal}.ct{width:100%;border-collapse:collapse;margin-bottom:7mm;font-size:13pt}.ct th,.ct td{border:1px solid #000;padding:2.2mm 2mm;text-align:center}.ct{table-layout:fixed}.ct td.nt{text-align:left;font-size:10.5pt;vertical-align:top}.ct th.cn{width:20mm;font-weight:normal}`;
 function printHTML(inner,title){if(ART){download(new Blob([`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>${PRINT_CSS}</style></head><body>${inner}<script>onload=()=>setTimeout(()=>print(),300)<\/script></body></html>`],{type:'text/html'}),title+'.html');toast('網頁版不能直接列印，已下載成網頁檔，打開後會自動跳出列印');return}const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(f);
-  const d=f.contentDocument;d.open();d.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>${PRINT_CSS}
-.chart .u{position:relative;margin:0 44px}
-.chart .door{position:absolute;display:flex;align-items:center;gap:3px;color:#333}.chart .door.right{right:-42px}.chart .door.left{left:-42px;flex-direction:row-reverse}.chart .door.ptop{top:10px}.chart .door.pmid{top:45%}.chart .door.pbot{bottom:10px}
-.chart .door .dl{writing-mode:vertical-rl;border:1px solid #555;background:#fff;padding:4px 1px;font-size:13px;letter-spacing:3px}.chart .door .arc{width:12px;height:30px;border:1px solid #555;border-radius:0 30px 30px 0}.chart .door.left .arc{border-radius:30px 0 0 30px}
-.chart .opwrap{align-self:center;text-align:center;margin:4px 0}.chart .opwrap .seat{min-width:180px}.chart .oplab{font-size:12px;color:#8a5a2a;font-weight:700}
-.chart .seat .chip .ed,.chart .hseat .chip .ed{color:#8a5a2a}
-.signlist td{padding:3px 4px}.signlist input[type=text]{width:100%}
-
-.chart .u2{display:grid;grid-template-columns:64px 210px minmax(160px,1fr) 210px 64px;column-gap:10px;row-gap:6px}
-.chart .u2 .seat{min-height:0;height:100%}
-.chart .tbl2{display:grid;border-left:16px solid #4a3627;border-right:16px solid #4a3627;border-bottom:16px solid #4a3627}
-.chart .tbl2 .screen{grid-column:1;justify-self:center;align-self:start;margin-top:4px;z-index:1}
-.chart .tbl2 .tl{grid-column:1;align-self:center;justify-self:center;font-size:28px;font-weight:700;color:#555}
-.chart .u2 .doc{display:flex;gap:4px;height:100%;justify-content:flex-start}.chart .u2 .doc.right{flex-direction:row-reverse}
-.chart .u2 .doc .bar{width:16px;background:#4a3627;height:100%}.chart .u2 .doc .dlab{writing-mode:vertical-rl;color:#1f5fa8;letter-spacing:0;line-height:1;font-size:13px;font-weight:700}
-.chart .u2 .door{position:static;align-self:center;display:flex;align-items:center;gap:3px}.chart .u2 .door.left{flex-direction:row-reverse}
-details.lay{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;width:100%}details.lay summary{color:var(--gold);font-weight:700}
-details.lay .pill{display:inline-flex;gap:4px;align-items:center;padding:2px 6px}
-
-.pg.team{background:#3f3a2a;border:1px solid var(--gold);border-radius:8px;padding:6px 8px}.pg.team .pgh{border-bottom-color:var(--gold)}
-.chip em.ok{background:#2f7a3a;color:#fff;font-style:normal;border-radius:3px;font-size:11px;padding:0 4px}
-</style></head><body>${inner}</body></html>`);d.close();
+  const d=f.contentDocument;d.open();d.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>${PRINT_CSS}</style></head><body>${inner}</body></html>`);d.close();
   setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();setTimeout(()=>f.remove(),2000)},300)}
 
 /* 出席名單 Excel（沿用原本合併列印的欄位） */
@@ -1449,7 +1433,7 @@ $('#btnPrintSeat').onclick=()=>printHTML(`<div class="pgc">${seatChart(true)}</d
 $('#btnMemGen').onclick=genMem;$('#btnMemAdd').onclick=addMemPerson;$('#btnMemApply').onclick=applyMem;$('#btnMemWord').onclick=()=>memWord().catch(e=>say(e.message));$('#btnMemPrint').onclick=memPrint;
 $('#btnAttXlsx').onclick=()=>exportAttendance().catch(e=>say(e.message));
 $('#poolList').ondragover=e=>e.preventDefault();
-$('#poolList').ondrop=e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain');const P=preState();if(P.view==='seat'){for(const z of['head','left','right'])P.seats[z]=P.seats[z].map(x=>x===id?null:x)}else P.cars.forEach(c=>c.ids=c.ids.map(x=>x===id?null:x));autosave();renderPre()};
+$('#poolList').ondrop=e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain');const P=preState();if(P.view==='seat'){for(const z of ZONES)P.seats[z]=(P.seats[z]||[]).map(x=>x===id?null:x)}else P.cars.forEach(c=>c.ids=c.ids.map(x=>x===id?null:x));autosave();renderPre()};
 
 /* ---------- 日期工具（民國） ---------- */
 function rocParse(s){const m=String(s||'').match(/(\d{2,3})\s*[年.\/-]\s*(\d{1,2})\s*[月.\/-]\s*(\d{1,2})/);return m?new Date(+m[1]+1911,+m[2]-1,+m[3]):null}
@@ -1743,7 +1727,7 @@ function signDefaults(p){const P=preState();const o=(P.signs||{})[p.id];if(o)ret
     return{on:true,l1:row?row.title:(roleOf(p)==='01召集人'?'召集人':'稽核委員'),l2:real||dispOf(p)}}
   if(p.src==='電話表')return{on:true,l1:unitShort(p.unit),l2:dispOf(p)};
   return{on:true,l1:p.unitLabel||p.unit||'',l2:dispOf(p)}}
-function signPeople(){const P=preState();const ids=[...P.seats.head.slice().sort((a,b)=>{const ra=a&&roleOf(personById(a)||{}),rb=b&&roleOf(personById(b)||{});return (ra==='01召集人'?-1:0)-(rb==='01召集人'?-1:0)}),...P.seats.left,...P.seats.right,...(P.seats.op||[])];return [...new Set(ids.filter(Boolean))].map(personById).filter(p=>p&&p.src!=='標示')}
+function signPeople(){const P=preState();const ids=[...P.seats.head.slice().sort((a,b)=>{const ra=a&&roleOf(personById(a)||{}),rb=b&&roleOf(personById(b)||{});return (ra==='01召集人'?-1:0)-(rb==='01召集人'?-1:0)}),...P.seats.left,...(P.seats.left2||[]),...P.seats.right,...(P.seats.right2||[]),...(P.seats.op||[])];return [...new Set(ids.filter(Boolean))].map(personById).filter(p=>p&&p.src!=='標示')}
 const SIGN_W=126; // 可用寬度(mm)
 function signFont(t,max){t=String(t||'');let w=0;for(const ch of t)w+=/[\x00-\xff]/.test(ch)?0.55:1;return Math.max(5,Math.min(max,SIGN_W/Math.max(w,1)*0.96))}
 function openSigns(){const P=preState();P.signs=P.signs||{};const ppl=signPeople();if(!ppl.length)return toast('座位表上還沒有人');
